@@ -1,0 +1,5 @@
+TenureBandKey,TenureBand,MinYears,MaxYears
+1,0-2 Years,0,2
+2,3-5 Years,3,5
+3,6-10 Years,6,10
+4,11+ Years,11,99
