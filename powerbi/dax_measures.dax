@@ -1,0 +1,54 @@
+-- ============================================================================
+-- Employee Attrition Analysis — Power BI DAX Measures
+-- Create a dedicated "_Measures" table in Power BI Desktop, then create each
+-- measure below one by one using "New measure".
+-- ============================================================================
+
+-- 1. Total Headcount (Format: Whole Number with comma, e.g., 1,470)
+Total Headcount =
+COUNT(fact_employee_attrition[EmployeeNumber])
+
+
+-- 2. Attrition Count (Format: Whole Number with comma, e.g., 237)
+Attrition Count =
+SUM(fact_employee_attrition[AttritionFlag])
+
+
+-- 3. Active Employees (Format: Whole Number with comma, e.g., 1,233)
+Active Employees =
+[Total Headcount] - [Attrition Count]
+
+
+-- 4. Attrition Rate (Format: Percentage, 2 decimal places -> 16.12%)
+-- DIVIDE(numerator, denominator, 0) safely returns 0 instead of an error if denominator is 0
+Attrition Rate =
+DIVIDE(
+    [Attrition Count],
+    [Total Headcount],
+    0
+)
+
+
+-- 5. Retention Rate (Format: Percentage, 2 decimal places -> 83.88%)
+Retention Rate =
+DIVIDE(
+    [Active Employees],
+    [Total Headcount],
+    0
+)
+
+
+-- 6. Average Monthly Income (Format: Currency $, 2 decimal places -> $6,502.93)
+Avg Monthly Income =
+AVERAGE(fact_employee_attrition[MonthlyIncome])
+
+
+-- 7. Median Monthly Income (Format: Currency $, 0 decimal places -> $4,919)
+-- Paired with Average Monthly Income to account for executive salary outliers
+Median Monthly Income =
+MEDIAN(fact_employee_attrition[MonthlyIncome])
+
+
+-- 8. Average Tenure in Years (Format: Decimal Number, 2 decimal places -> 7.01)
+Avg Tenure (Years) =
+AVERAGE(fact_employee_attrition[YearsAtCompany])
