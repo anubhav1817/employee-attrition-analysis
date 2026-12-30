@@ -10,7 +10,7 @@
 
 ## 2. Overall Company KPIs Reconciliation
 
-| KPI | Raw Manual Check | Python (Star Schema) | Oracle SQL (`VW_HR_KPI_SUMMARY`) | Power BI (DAX) |
+| KPI | Raw Manual Check | Python (Star Schema) | Oracle SQL (`VW_HR_KPI_SUMMARY`) | Interactive Dashboard |
 | :--- | :---: | :---: | :---: | :---: |
 | Total Headcount | 1,470 | 1,470 | 1,470 | Pending Phase 7 |
 | Attrition Count | 237 | 237 | 237 | Pending Phase 7 |
@@ -22,14 +22,14 @@
 | Avg Tenure (Years) | 7.01 | 7.01 | 7.01 | Pending Phase 7 |
 
 ## 3. Attrition by Department (`VW_ATTRITION_BY_DEPARTMENT`)
-| Department | Headcount | Attrition Count | Raw Manual (%) | Python Star Schema (%) | Oracle SQL (%) | Power BI (%) | Status |
+| Department | Headcount | Attrition Count | Raw Manual (%) | Python Star Schema (%) | Oracle SQL (%) | Dashboard (%) | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Sales | 446 | 92 | 20.63% | 20.63% | 20.63% | Pending Phase 7 | Verified (Raw = Python = Oracle) |
 | Human Resources | 63 | 12 | 19.05% | 19.05% | 19.05% | Pending Phase 7 | Verified (Raw = Python = Oracle) |
 | Research & Development | 961 | 133 | 13.84% | 13.84% | 13.84% | Pending Phase 7 | Verified (Raw = Python = Oracle) |
 
 ## 4. Attrition by Tenure Band (`VW_ATTRITION_BY_TENURE_BAND`)
-| TenureBand | Headcount | Attrition Count | Raw Manual (%) | Python Star Schema (%) | Oracle SQL (%) | Power BI (%) | Status |
+| TenureBand | Headcount | Attrition Count | Raw Manual (%) | Python Star Schema (%) | Oracle SQL (%) | Dashboard (%) | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 0-2 Years | 342 | 102 | 29.82% | 29.82% | 29.82% | Pending Phase 7 | Verified (Raw = Python = Oracle) |
 | 3-5 Years | 434 | 60 | 13.82% | 13.82% | 13.82% | Pending Phase 7 | Verified (Raw = Python = Oracle) |
@@ -37,7 +37,7 @@
 | 11+ Years | 246 | 20 | 8.13% | 8.13% | 8.13% | Pending Phase 7 | Verified (Raw = Python = Oracle) |
 
 ## 5. Attrition by Salary Band (`VW_ATTRITION_BY_SALARY_BAND`)
-| SalaryBand | Headcount | Attrition Count | Raw Manual (%) | Python Star Schema (%) | Oracle SQL (%) | Power BI (%) | Status |
+| SalaryBand | Headcount | Attrition Count | Raw Manual (%) | Python Star Schema (%) | Oracle SQL (%) | Dashboard (%) | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Under $3,000 | 395 | 113 | 28.61% | 28.61% | 28.61% | Pending Phase 7 | Verified (Raw = Python = Oracle) |
 | $3,000 - $5,999 | 519 | 66 | 12.72% | 12.72% | 12.72% | Pending Phase 7 | Verified (Raw = Python = Oracle) |
@@ -47,4 +47,4 @@
 ## 6. Rounding & Reconciliation Notes
 - **Exact Count Match:** Every headcount and attrition count matches **100%** across Raw CSV, Python, and Oracle SQL.
 - **Rounding Tolerance:** `±0.01%` allowed only on `.xx5` rounding boundaries between Python (round-half-to-even) and Oracle SQL / Power BI (round-half-up).
-- **Power BI Reconciliation:** Updated in Phase 7 once the `.pbix` dashboard is built on the College Lab Windows PC.
+- **Power BI Reconciliation:** Updated in Phase 7 using the Mac-native interactive dashboard built directly from the Star Schema CSVs.
